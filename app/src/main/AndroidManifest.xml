@@ -1,0 +1,198 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    package="com.example.mergeall">
+
+    <!-- Permissions (combined from both manifests) -->
+
+    <!-- Camera & Audio Permissions -->
+    <uses-permission android:name="android.permission.CAMERA" />
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+
+    <!-- Network Permissions -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
+
+    <!-- Service Permissions -->
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE"
+        tools:ignore="PermissionImpliedByFeatureDeclaration" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_CAMERA" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PROJECTION" />
+
+    <!-- Storage permissions for different Android versions -->
+    <!-- Android 13+ (API 33+) - Granular media permissions -->
+    <uses-permission android:name="android.permission.READ_MEDIA_VIDEO" />
+    <uses-permission android:name="android.permission.READ_MEDIA_IMAGES" />
+    <uses-permission android:name="android.permission.READ_MEDIA_AUDIO" />
+
+    <!-- Android 10-12 (API 29-32) - Legacy storage with scoped storage -->
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE"
+        android:maxSdkVersion="32" />
+    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE"
+        android:maxSdkVersion="29"
+        tools:ignore="ScopedStorage" />
+
+    <!-- Manage external storage permission (for full file access if needed) -->
+    <!-- Only request this if absolutely necessary -->
+    <uses-permission android:name="android.permission.MANAGE_EXTERNAL_STORAGE"
+        tools:ignore="ScopedStorage" />
+
+    <!-- Floating window permission -->
+    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
+
+    <!-- Notification permission for Android 13+ -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+
+    <!-- Camera features -->
+    <uses-feature android:name="android.hardware.camera" android:required="false" />
+    <uses-feature android:name="android.hardware.camera.autofocus" android:required="false" />
+    <uses-feature android:name="android.hardware.camera.front" android:required="false" />
+
+    <!-- Audio features -->
+    <uses-feature android:name="android.hardware.microphone" android:required="false" />
+
+    <!-- Sensor features -->
+    <uses-feature android:name="android.hardware.sensor.accelerometer" android:required="false" />
+    <uses-feature android:name="android.hardware.sensor.gyroscope" android:required="false" />
+    <uses-feature android:name="android.hardware.sensor.light" android:required="false" />
+    <uses-feature android:name="android.hardware.sensor.proximity" android:required="false" />
+
+    <!-- PiP support -->
+    <uses-feature android:name="android.software.picture_in_picture" android:required="false" />
+
+    <application
+        android:allowBackup="true"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:fullBackupContent="@xml/backup_rules"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.MergeAll"
+        android:requestLegacyExternalStorage="true"
+        android:usesCleartextTraffic="true"
+        tools:targetApi="31">
+
+        <!-- Login Activity - LAUNCHER (Primary entry point) -->
+        <activity
+            android:name=".views.auth.LoginActivity"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- Splash Activity (Alternative launcher if needed) -->
+        <activity
+            android:name=".views.streaming.SplashActivity"
+            android:exported="false"
+            android:theme="@style/Theme.MergeAll.Splash">
+        </activity>
+
+        <!-- SignUp Activity -->
+        <activity
+            android:name=".views.auth.SignUpActivity"
+            android:exported="false" />
+
+        <!-- Profile Activity -->
+        <activity
+            android:name=".views.auth.ProfileActivity"
+            android:exported="false" />
+
+        <!-- Accueil Activity (Main Interface) -->
+        <activity
+            android:name=".views.main.AccueilActivity"
+            android:exported="false" />
+
+        <!-- MainActivity (if you use it) -->
+        <activity
+            android:name=".views.main.MainActivity"
+            android:exported="false" />
+
+        <!-- Main Menu Activity (from OBS) -->
+        <activity
+            android:name=".views.streaming.MainMenuActivity"
+            android:exported="false" />
+
+        <!-- Camera Activity with PiP support -->
+        <activity
+            android:name=".views.streaming.CameraActivity"
+            android:exported="false"
+            android:configChanges="screenSize|smallestScreenSize|screenLayout|orientation"
+            android:supportsPictureInPicture="true"
+            android:theme="@style/Theme.MergeAll.NoActionBar" />
+
+        <!-- Sensors Activity -->
+        <activity
+            android:name=".views.streaming.SensorsActivity"
+            android:exported="false" />
+
+        <!-- Streaming Activity -->
+        <activity
+            android:name=".views.streaming.StreamingActivity"
+            android:exported="false"
+            android:configChanges="screenSize|smallestScreenSize|screenLayout|orientation"
+            android:theme="@style/Theme.MergeAll.NoActionBar" />
+
+        <!-- Streams Library Activity -->
+        <activity
+            android:name=".views.streaming.StreamsLibraryActivity"
+            android:exported="false" />
+
+        <!-- Stream Playback Activity -->
+        <activity
+            android:name=".views.streaming.StreamPlaybackActivity"
+            android:exported="false"
+            android:theme="@style/Theme.MergeAll.NoActionBar" />
+
+        <!-- Stream Player Activity -->
+        <activity
+            android:name=".views.players.StreamPlayerActivity"
+            android:exported="false"
+            android:configChanges="orientation|screenSize|keyboardHidden" />
+
+        <!-- WebView Stream Activity -->
+        <activity
+            android:name=".views.players.WebViewStreamActivity"
+            android:exported="false"
+            android:configChanges="orientation|screenSize|keyboardHidden" />
+
+        <!-- Video Detail Activity -->
+        <activity
+            android:name=".views.players.VideoDetailActivity"
+            android:exported="false"
+            android:configChanges="orientation|screenSize|keyboardHidden" />
+
+        <!-- Floating Camera Service -->
+        <service
+            android:name=".views.streaming.FloatingCameraService"
+            android:enabled="true"
+            android:exported="false"
+            android:foregroundServiceType="camera"
+            tools:ignore="ForegroundServiceType" />
+
+        <!-- Streaming Service -->
+        <service
+            android:name=".streaming.StreamingService"
+            android:enabled="true"
+            android:exported="false"
+            android:foregroundServiceType="camera"
+            tools:ignore="ForegroundServiceType" />
+
+        <!-- File Provider for file sharing -->
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.fileprovider"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/file_paths" />
+        </provider>
+
+    </application>
+
+</manifest>
